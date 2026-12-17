@@ -8,21 +8,6 @@ import { FiAward, FiHeart, FiUsers, FiTarget } from "react-icons/fi";
 export default function LeadershipPage() {
   const leadershipTeam = [
     {
-      id: 1,
-      name: "Niranjan Shrestha",
-      position: "Founder of Bishnu Impex & Senior Advisor-Lasata(LDS)",
-      image: "/team/senior-shrestha.jpg",
-      description:
-        "The humble beginnings of Lasata started with his small grocery shop over 25 years ago. His values of honesty and customer care remain our foundation.",
-      experience: "25+ years in retail",
-      education: "Traditional Business Wisdom",
-      strengths: ["Customer Relations", "Traditional Values", "Mentorship"],
-      quote:
-        "Honesty and care are more important than profit. Treat every customer like family.",
-      email: "advisor@lasata.com",
-      legacy: true,
-    },
-    {
       id: 2,
       name: "Nischal Shrestha",
       position: "Founder & Managing Director",
@@ -40,13 +25,34 @@ export default function LeadershipPage() {
         "Every customer is family, and every product carries our promise of quality and care.",
       email: "nischal@lasata.com",
       featured: true,
+      legacy: false,
     },
   ];
   const ManagementTeam = [
     {
       id: 1,
+      name: "Bishnu Shrestha",
+      position: "General Manager",
+      image: "/team/senior-shrestha.jpg",
+      description:
+        "Bishnu oversees all of Lasata's day-to-day operations, from sales and staff to suppliers and customer service. With decades of business experience, he sets the direction of the company and makes sure every decision keeps quality, honesty, and customer trust first.",
+      experience: "25+ years in business management",
+      education: "Master's in Business Administration (MBA)",
+      strengths: [
+        "Strategic Leadership",
+        "Operations Management",
+        "Decision Making",
+        "Customer Trust",
+      ],
+      quote:
+        "A good business is built on trust. Look after your team and your customers, and growth will follow.",
+      email: "advisor@lasata.com",
+      legacy: false,
+    },
+    {
+      id: 2,
       name: "Sandesh Shrestha",
-      position: "IT Support Technicain",
+      position: "IT Support Technician",
       image: "/cto.jpg",
       description:
         "Leading Lasata's digital transformation and technological innovation to create seamless shopping experiences across both physical and digital platforms.",
@@ -61,6 +67,66 @@ export default function LeadershipPage() {
       quote:
         "Technology should serve people, not complicate their lives. We're building digital solutions that make shopping at Lasata effortless and enjoyable for every customer.",
       email: "advisor@lasata.com",
+      legacy: false,
+    },
+    {
+      id: 3,
+      name: "Utasb Shrestha",
+      position: "Junior Technician",
+      image: "/team/juniortechnician.jpg",
+      description:
+        "Utasb supports our technical team with installations, repairs, and routine servicing. He is quick to learn, careful with his work, and always ready to explain a problem to customers in simple terms.",
+      experience: "2+ years in technical support",
+      education: "Diploma in Engineering (Technical Training)",
+      strengths: [
+        "Troubleshooting",
+        "Equipment Repair",
+        "Attention to Detail",
+        "Quick Learner",
+      ],
+      quote:
+        "Every problem has a cause. If you stay patient and look closely, you will find it.",
+      email: "advisor@lasata.com",
+      legacy: false,
+    },
+    {
+      id: 4,
+      name: "Naresh Sherpa",
+      position: "Sales Manager",
+      image: "/team/salesmanager.jpg",
+      description:
+        "Naresh leads our sales team with over years of experience in retail and logistics. Before joining Lasata, he worked as a Sales Manager at Nepal Can Move, where he handled customer accounts, coordinated deliveries, and built long-term client relationships. He brings that same reliability and care to every customer we serve.",
+      experience: "10+ years in sales, retail and logistics",
+      education: "Bachelor's in Business Studies (Sales & Marketing)",
+      strengths: [
+        "Customer Relations",
+        "Sales Strategy",
+        "Logistics Coordination",
+        "Team Leadership",
+      ],
+      quote:
+        "A sale is just the start of a relationship. Earn trust first and the customer will come back on their own.",
+      email: "advisor@lasata.com",
+      legacy: false,
+    },
+    {
+      id: 5,
+      name: "Chandrakala Shrestha",
+      position: "Accountant",
+      image: "/team/accountant.jpg",
+      description:
+        "Our accountant manages Lasata's daily bookkeeping, billing, tax filing, and financial reports. Accurate and well organized, he makes sure every payment is recorded correctly and every deadline is met, so the business always has a clear view of its finances.",
+      experience: "5+ years in accounting",
+      education: "Bachelor's in Business Studies (Accounting)",
+      strengths: [
+        "Financial Reporting",
+        "Bookkeeping",
+        "Tax & VAT Compliance",
+        "Attention to Detail",
+      ],
+      quote:
+        "Good numbers tell the truth. Keep the records clean and the business can make decisions with confidence.",
+      email: "accounts@lasata.com",
       legacy: false,
     },
   ];
@@ -92,8 +158,6 @@ export default function LeadershipPage() {
       color: "from-yellow-500 to-yellow-600",
     },
   ];
-
-
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-yellow-50">
@@ -325,10 +389,6 @@ export default function LeadershipPage() {
           </div>
         </div>
       </section>
-
-    
-
-
     </div>
   );
 }

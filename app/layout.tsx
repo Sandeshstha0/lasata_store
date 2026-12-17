@@ -11,7 +11,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Lasata ",
+  title: "Lasata Department Store (LDS)",
   description: "Welcome to lasata family",
 };
 
