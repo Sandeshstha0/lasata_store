@@ -16,11 +16,11 @@ import WhyChooseUs from "./components/sections/WhyChooseUs";
 export default function Home() {
   return (
     <>
-      <div className="relative ">
+
         <VideoSection />
         <WelcomePopup />
-       <Hero /> 
-        <NewsFeed />
+       {/* <Hero />  */}
+      
         {/* <AdvertisementSection /> */}
         {/* <Products /> */}
          <WhyChooseUs />
@@ -33,7 +33,7 @@ export default function Home() {
 
         <StoreLocationSection />
      
-      </div>
+     
     </>
   );
 }

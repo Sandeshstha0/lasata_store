@@ -111,7 +111,7 @@ export default function ContactPage() {
     {
       icon: FiMail,
       title: "Email Us",
-      details: "info@lasata.com",
+      details: "lasatadepartmentstore@gmail.com",
       description: "We'll respond within 24 hours",
       color: "from-blue-500 to-blue-600",
     },

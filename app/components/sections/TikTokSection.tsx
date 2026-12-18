@@ -2,7 +2,7 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Music2, ChevronLeft, ChevronRight } from "lucide-react";
 
 const videos = [
@@ -18,7 +18,6 @@ const videos = [
     id: "7719033470634233106",
     title: "👀 Shark Tank Nepal मा देख्नुभएको त्यो Product अब दमौलीमै! हो, तपाईंले Shark Tank Nepal मा देख्नुभएको KODALI अब LASATA Department Store मा उपलब्ध छ! 🔥",
   },
-  
 ];
 
 export default function TikTokCarousel() {
@@ -37,43 +36,40 @@ export default function TikTokCarousel() {
   };
 
   return (
-    <section className="bg-slate-950 py-20 px-5 overflow-hidden">
-
+    <section className="bg-slate-950 py-16 md:py-20 px-4 overflow-hidden">
       <div className="max-w-7xl mx-auto">
 
         {/* Heading */}
-        <div className="text-center mb-14">
-          <span className="text-blue-400 font-semibold
-            uppercase tracking-widest text-sm">
+        <div className="text-center mb-10 md:mb-14">
+          <span className="text-blue-400 font-semibold uppercase tracking-widest text-xs md:text-sm">
             Follow Our Journey
           </span>
 
-          <h2 className="text-3xl md:text-5xl font-bold
-            text-white mt-3">
+          <h2 className="text-3xl md:text-5xl font-bold text-white mt-3">
             Life at Lasata
           </h2>
 
-          <p className="text-slate-400 mt-4">
+          <p className="text-slate-400 mt-4 text-sm md:text-base">
             Discover our products, people and everyday moments.
           </p>
         </div>
 
         {/* Carousel */}
-        <div className="relative flex items-center justify-center">
+        <div className="relative flex items-center justify-center w-full">
 
-          {/* Previous button */}
+          {/* Previous */}
           <button
             onClick={previous}
             aria-label="Previous video"
-            className="absolute left-0 md:left-8 z-30
+            className="absolute left-0 md:left-4 lg:left-8 z-30
             bg-white/10 hover:bg-blue-600 text-white
-            p-3 rounded-full backdrop-blur"
+            p-2 md:p-3 rounded-full backdrop-blur transition"
           >
-            <ChevronLeft size={25} />
+            <ChevronLeft size={24} />
           </button>
 
-          <div className="flex items-center justify-center
-            gap-4 md:gap-8 w-full">
+          {/* Videos */}
+          <div className="flex items-center justify-center w-full gap-2 md:gap-6">
 
             {videos.map((video, index) => {
               const isActive = index === activeIndex;
@@ -86,8 +82,6 @@ export default function TikTokCarousel() {
                 distance === 1 ||
                 distance === videos.length - 1;
 
-              if (!isActive && !isSide) return null;
-
               return (
                 <motion.div
                   key={video.id}
@@ -95,21 +89,20 @@ export default function TikTokCarousel() {
                   onClick={() => setActiveIndex(index)}
                   animate={{
                     scale: isActive ? 1 : 0.78,
-                    opacity: isActive ? 1 : 0.5,
-                    filter: isActive
-                      ? "blur(0px)"
-                      : "blur(1px)",
+                    opacity: isActive ? 1 : 0.45,
                   }}
                   transition={{ duration: 0.4 }}
-                  className={`shrink-0 cursor-pointer
+                  className={`
+                    ${isActive ? "flex" : "hidden md:flex"}
+                    flex-col shrink-0 cursor-pointer
                     rounded-2xl overflow-hidden
                     ${isActive
-                      ? "w-[270px] md:w-[325px] z-20"
-                      : "w-[170px] md:w-[230px] z-10"
-                    }`}
+                      ? "w-[min(72vw,325px)] z-20"
+                      : "w-[190px] lg:w-[230px] z-10"
+                    }
+                  `}
                 >
-                  <div className="aspect-[9/16] bg-slate-900
-                    rounded-2xl overflow-hidden shadow-2xl">
+                  <div className="aspect-[9/16] bg-slate-900 rounded-2xl overflow-hidden shadow-2xl">
 
                     {isActive ? (
                       <iframe
@@ -123,9 +116,7 @@ export default function TikTokCarousel() {
                       />
                     ) : (
                       <button
-                        className="w-full h-full bg-slate-800
-                        flex flex-col items-center justify-center
-                        text-white gap-3"
+                        className="w-full h-full bg-slate-800 flex flex-col items-center justify-center text-white gap-3"
                         onClick={() => setActiveIndex(index)}
                       >
                         <Music2 size={35} />
@@ -137,32 +128,30 @@ export default function TikTokCarousel() {
 
                   </div>
 
-                  <h3 className="text-white text-center
-                    font-semibold mt-3 text-sm">
+                  <h3 className="text-white text-center font-semibold mt-3 text-xs md:text-sm line-clamp-2">
                     {video.title}
                   </h3>
-
                 </motion.div>
               );
             })}
 
           </div>
 
-          {/* Next button */}
+          {/* Next */}
           <button
             onClick={next}
             aria-label="Next video"
-            className="absolute right-0 md:right-8 z-30
+            className="absolute right-0 md:right-4 lg:right-8 z-30
             bg-white/10 hover:bg-blue-600 text-white
-            p-3 rounded-full backdrop-blur"
+            p-2 md:p-3 rounded-full backdrop-blur transition"
           >
-            <ChevronRight size={25} />
+            <ChevronRight size={24} />
           </button>
 
         </div>
 
         {/* Indicators */}
-        <div className="flex justify-center gap-2 mt-10">
+        <div className="flex justify-center gap-2 mt-8 md:mt-10">
           {videos.map((video, index) => (
             <button
               key={video.id}

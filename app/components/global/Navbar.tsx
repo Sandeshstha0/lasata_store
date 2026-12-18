@@ -1,7 +1,12 @@
+/* eslint-disable react-hooks/set-state-in-effect */
+
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
+import { usePathname } from "next/navigation";
+
 import {
   FiHome,
   FiInfo,
@@ -13,21 +18,67 @@ import {
   FiAward,
   FiBriefcase,
 } from "react-icons/fi";
+
 import { IoPerson } from "react-icons/io5";
-import { MdOutlineTipsAndUpdates } from "react-icons/md";
-import { GrGallery } from "react-icons/gr";
-import Link from "next/link";
 
 export default function Navbar() {
+  const pathname = usePathname();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAboutDropdownOpen, setIsAboutDropdownOpen] = useState(false);
+  const [isMobileAboutOpen, setIsMobileAboutOpen] = useState(false);
+
   const dropdownRef = useRef<HTMLLIElement>(null);
 
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
+  // Navigation items
+  const navItems = [
+    {
+      href: "/",
+      label: "Home",
+      icon: FiHome,
+    },
+    {
+      href: "#",
+      label: "About Us",
+      icon: FiInfo,
+      dropdown: [
+        {
+          href: "/about/about",
+          label: "About Lasata",
+          icon: FiUsers,
+        },
+        {
+          href: "/about/nischal",
+          label: "Nischal Shrestha",
+          icon: FiAward,
+        },
+        {
+          href: "/about/history",
+          label: "Our History",
+          icon: FiBriefcase,
+        },
+      ],
+    },
+    {
+      href: "/headship",
+      label: "Headship",
+      icon: IoPerson,
+    },
+    {
+      href: "/contact",
+      label: "Contact",
+      icon: FiMail,
+    },
+  ];
+
+  // Close menus
+  const closeMenus = () => {
+    setIsMenuOpen(false);
+    setIsAboutDropdownOpen(false);
+    setIsMobileAboutOpen(false);
   };
 
-  // Close dropdown when clicking outside
+  // Outside click and Escape key
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -38,198 +89,396 @@ export default function Navbar() {
       }
     };
 
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        closeMenus();
+      }
+    };
+
     document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleEscape);
+
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("keydown", handleEscape);
     };
   }, []);
 
-  const navItems = [
-    { href: "/", label: "Home", icon: FiHome },
-    {
-      href: "#",
-      label: "About Us",
-      icon: FiInfo,
-      dropdown: [
-        { href: "/about/about", label: "About", icon: FiUsers },
-        { href: "/about/nischal", label: "Nischal Shrestha", icon: FiAward },
-        { href: "/about/history", label: "History", icon: FiBriefcase },
-      ],
-    },
-     { href: "/headship", label: "Headship", icon: IoPerson  },
-    // {
-    //   href: "/newsandupdate",
-    //   label: "News And Updates",
-    //   icon: MdOutlineTipsAndUpdates,
-    // },
-    
-    // { href: "/gallery", label: "Gallery", icon: GrGallery },
-    { href: "/contact", label: "Contact", icon: FiMail },
-  ];
+  // Close menu after navigation
+  useEffect(() => {
+    closeMenus();
+  }, [pathname]);
+
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const isAboutActive = pathname.startsWith("/about");
 
   return (
     <>
-      {/* Fixed Navbar with reduced height */}
-      <nav className="fixed top-0 left-0 right-0 bg-blue-800 text-white px-4 sm:px-6 py-3 flex justify-between items-center shadow-lg z-50">
-        {/* Logo */}
-        <Link href="/">
-          <div className="flex items-center gap-2 cursor-pointer">
-            <Image
-              src="/1.1.jpg"
-              alt="Lasata logo"
-              width={80}
-              height={32}
-              className=""
-            />
-          </div>
-        </Link>
+      {/* NAVBAR */}
+      <header className="fixed top-0 left-0 right-0 w-full z-50">
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center gap-4">
-          {navItems.map((item) => {
-            const Icon = item.icon;
+       <nav className="w-full h-[76px]
+  flex items-center justify-between
+  px-5 sm:px-8 lg:px-12
+  bg-blue-900/95 backdrop-blur-xl
+  border-b border-white/10
+  shadow-lg">
 
-            if (item.dropdown) {
-              return (
-                <li key={item.label} className="relative" ref={dropdownRef}>
-                  <button
-                    onClick={() => setIsAboutDropdownOpen(!isAboutDropdownOpen)}
-                    className="hover:text-gray-200 transition-colors duration-200 flex items-center gap-1 py-2 px-3 rounded-lg hover:bg-[#0EA5E9]"
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-3 shrink-0"
+            aria-label="Lasata home"
+          >
+            <div className="relative bg-white rounded-lg p-1.5
+              shadow-sm transition-transform duration-300
+              hover:scale-105">
+
+              <Image
+                src="/1.1.jpg"
+                alt="Lasata Department Store"
+                width={105}
+                height={42}
+                priority
+                className="w-[90px] sm:w-[105px] h-auto object-contain"
+              />
+
+            </div>
+          </Link>
+
+          {/* DESKTOP NAVIGATION */}
+          <ul className="hidden md:flex items-center gap-1">
+
+            {navItems.map((item) => {
+              const Icon = item.icon;
+
+              if (item.dropdown) {
+                return (
+                  <li
+                    key={item.label}
+                    ref={dropdownRef}
+                    className="relative"
                   >
-                    <Icon size={16} />
-                    {item.label}
-                    <FiChevronDown
-                      size={16}
-                      className={`transition-transform duration-200 ${
-                        isAboutDropdownOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
 
-                  {/* Dropdown Menu */}
-                  {isAboutDropdownOpen && (
-                    <div className="absolute top-full left-0 mt-1 w-48 bg-white text-gray-800 rounded-lg shadow-xl py-2 z-50">
-                      {item.dropdown.map((dropdownItem) => {
-                        const DropdownIcon = dropdownItem.icon;
-                        return (
-                          <a
-                            key={dropdownItem.href}
-                            href={dropdownItem.href}
-                            className="flex items-center gap-3 px-4 py-2 hover:bg-gray-100 transition-colors duration-200"
-                            onClick={() => setIsAboutDropdownOpen(false)}
-                          >
-                            <DropdownIcon size={16} className="text-blue-900" />
-                            {dropdownItem.label}
-                          </a>
-                        );
-                      })}
+                    <button
+                      onClick={() =>
+                        setIsAboutDropdownOpen(!isAboutDropdownOpen)
+                      }
+                      aria-expanded={isAboutDropdownOpen}
+                      aria-haspopup="true"
+                      className={`flex items-center gap-2 px-4 py-2.5
+                        rounded-xl text-sm font-medium
+                        transition-all duration-300
+                        ${
+                          isAboutDropdownOpen || isAboutActive
+                            ? "bg-white/15 text-white"
+                            : "text-blue-100 hover:bg-white/10 hover:text-white"
+                        }`}
+                    >
+                      <Icon size={17} />
+
+                      {item.label}
+
+                      <FiChevronDown
+                        size={15}
+                        className={`transition-transform duration-300
+                          ${
+                            isAboutDropdownOpen ? "rotate-180" : ""
+                          }`}
+                      />
+                    </button>
+
+                    {/* DROPDOWN */}
+                    <div
+                      className={`absolute top-full left-0 pt-3
+                        transition-all duration-200 origin-top
+                        ${
+                          isAboutDropdownOpen
+                            ? "opacity-100 visible translate-y-0"
+                            : "opacity-0 invisible -translate-y-2"
+                        }`}
+                    >
+                      <div className="w-60 bg-white rounded-2xl
+                        shadow-2xl border border-slate-100
+                        overflow-hidden p-2">
+
+                        <div className="px-3 py-2">
+                          <p className="text-xs uppercase
+                            tracking-widest font-bold text-slate-400">
+                            Discover Lasata
+                          </p>
+                        </div>
+
+                        {item.dropdown.map((subItem) => {
+                          const SubIcon = subItem.icon;
+                          const active = isActive(subItem.href);
+
+                          return (
+                            <Link
+                              key={subItem.href}
+                              href={subItem.href}
+                              onClick={closeMenus}
+                              className={`flex items-center gap-3
+                                px-3 py-3 rounded-xl text-sm
+                                transition-all duration-200
+                                ${
+                                  active
+                                    ? "bg-blue-50 text-blue-800"
+                                    : "text-slate-700 hover:bg-blue-50 hover:text-blue-800"
+                                }`}
+                            >
+                              <span className="w-9 h-9 flex
+                                items-center justify-center
+                                rounded-lg bg-blue-50 text-blue-700">
+                                <SubIcon size={17} />
+                              </span>
+
+                              <span className="font-medium">
+                                {subItem.label}
+                              </span>
+                            </Link>
+                          );
+                        })}
+
+                      </div>
                     </div>
-                  )}
+
+                  </li>
+                );
+              }
+
+              const active = isActive(item.href);
+
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`flex items-center gap-2 px-4 py-2.5
+                      rounded-xl text-sm font-medium
+                      transition-all duration-300
+                      ${
+                        active
+                          ? "bg-white text-blue-900 shadow-md"
+                          : "text-blue-100 hover:bg-white/10 hover:text-white"
+                      }`}
+                  >
+                    <Icon size={17} />
+                    {item.label}
+                  </Link>
                 </li>
               );
-            }
+            })}
 
-            return (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="hover:text-gray-200 transition-colors duration-200 flex items-center gap-2 py-2 px-3 rounded-lg hover:bg-[#0EA5E9]"
-                >
-                  <Icon size={16} />
-                  {item.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+          </ul>
 
-        {/* Mobile Menu Button */}
-        <button
-          className="md:hidden p-1 rounded-lg hover:bg-[#0EA5E9] transition-colors duration-200"
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
-        >
-          {isMenuOpen ? <FiX size={20} /> : <FiMenu size={20} />}
-        </button>
-      </nav>
+          {/* MOBILE MENU BUTTON */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            className="md:hidden w-11 h-11 flex items-center
+              justify-center rounded-xl bg-white/10
+              text-white hover:bg-white/20 transition-colors"
+          >
+            {isMenuOpen ? <FiX size={23} /> : <FiMenu size={23} />}
+          </button>
 
-      {/* Mobile Menu Overlay */}
+        </nav>
+      </header>
+
+      {/* MOBILE OVERLAY */}
       <div
-        className={`fixed inset-0 bg-black bg-opacity-50 z-40 transition-opacity duration-300 md:hidden ${
-          isMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
-        }`}
-        onClick={toggleMenu}
+        onClick={closeMenus}
+        className={`fixed inset-0 z-[60] bg-slate-950/60
+          backdrop-blur-sm md:hidden transition-opacity duration-300
+          ${
+            isMenuOpen
+              ? "opacity-100 visible"
+              : "opacity-0 invisible pointer-events-none"
+          }`}
       />
 
-      {/* Mobile Menu Sidebar */}
-      <div
-        className={`fixed top-0 right-0 h-full w-64 bg-blue-900 text-white shadow-2xl z-50 transform transition-transform duration-300 ease-in-out md:hidden ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
+      {/* MOBILE SIDEBAR */}
+      <aside
+        className={`fixed top-0 right-0 h-full w-[300px]
+          max-w-[85vw] bg-white z-[70] shadow-2xl
+          md:hidden transform transition-transform duration-300
+          ease-in-out
+          ${
+            isMenuOpen ? "translate-x-0" : "translate-x-full"
+          }`}
       >
-        <div className="p-4 border-b border-[#0EA5E9]">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/1.jpg"
-              alt="Lasata logo"
-              width={32}
-              height={32}
-              className="rounded-full"
-            />
-            <span className="font-bold text-base">Lasata</span>
+
+        {/* Mobile Header */}
+        <div className="bg-blue-900 px-6 py-7">
+
+          <div className="flex items-center justify-between">
+
+            <Link href="/" onClick={closeMenus}>
+              <div className="bg-white p-2 rounded-lg">
+                <Image
+                  src="/1.1.jpg"
+                  alt="Lasata Logo"
+                  width={100}
+                  height={40}
+                  className="w-[90px] h-auto object-contain"
+                />
+              </div>
+            </Link>
+
+            <button
+              onClick={closeMenus}
+              aria-label="Close navigation"
+              className="w-10 h-10 flex items-center
+                justify-center rounded-xl bg-white/10
+                text-white hover:bg-white/20"
+            >
+              <FiX size={22} />
+            </button>
+
           </div>
+
+          <p className="text-blue-100 text-xs mt-4 tracking-wide">
+            Your Local Shopping Destination
+          </p>
+
         </div>
 
-        <ul className="p-3 space-y-2">
-          {navItems.map((item) => {
-            const Icon = item.icon;
+        {/* Mobile Links */}
+        <div className="px-4 py-6">
 
-            if (item.dropdown) {
+          <p className="text-xs font-bold uppercase
+            tracking-widest text-slate-400 px-3 mb-4">
+            Navigation
+          </p>
+
+          <ul className="space-y-2">
+
+            {navItems.map((item) => {
+              const Icon = item.icon;
+
+              if (item.dropdown) {
+                return (
+                  <li key={item.label}>
+
+                    <button
+                      onClick={() =>
+                        setIsMobileAboutOpen(!isMobileAboutOpen)
+                      }
+                      aria-expanded={isMobileAboutOpen}
+                      className={`w-full flex items-center
+                        justify-between px-3 py-3 rounded-xl
+                        font-medium transition-colors
+                        ${
+                          isAboutActive
+                            ? "bg-blue-50 text-blue-800"
+                            : "text-slate-700 hover:bg-slate-50"
+                        }`}
+                    >
+                      <span className="flex items-center gap-3">
+                        <Icon size={19} />
+                        {item.label}
+                      </span>
+
+                      <FiChevronDown
+                        className={`transition-transform duration-300
+                          ${
+                            isMobileAboutOpen ? "rotate-180" : ""
+                          }`}
+                      />
+                    </button>
+
+                    <div
+                      className={`grid transition-all duration-300
+                        ${
+                          isMobileAboutOpen
+                            ? "grid-rows-[1fr] opacity-100"
+                            : "grid-rows-[0fr] opacity-0"
+                        }`}
+                    >
+                      <div className="overflow-hidden">
+                        <ul className="ml-7 mt-2 pl-4
+                          border-l-2 border-blue-100 space-y-1">
+
+                          {item.dropdown.map((subItem) => {
+                            const SubIcon = subItem.icon;
+
+                            return (
+                              <li key={subItem.href}>
+                                <Link
+                                  href={subItem.href}
+                                  onClick={closeMenus}
+                                  className={`flex items-center gap-3
+                                    px-3 py-3 rounded-lg text-sm
+                                    transition-colors
+                                    ${
+                                      isActive(subItem.href)
+                                        ? "bg-blue-50 text-blue-800"
+                                        : "text-slate-600 hover:bg-slate-50"
+                                    }`}
+                                >
+                                  <SubIcon size={16} />
+                                  {subItem.label}
+                                </Link>
+                              </li>
+                            );
+                          })}
+
+                        </ul>
+                      </div>
+                    </div>
+
+                  </li>
+                );
+              }
+
               return (
-                <li key={item.label} className="border-b border-[#0EA5E9] pb-2">
-                  <div className="flex items-center gap-3 p-3 rounded-lg text-base font-medium">
-                    <Icon size={18} />
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={closeMenus}
+                    className={`flex items-center gap-3
+                      px-3 py-3 rounded-xl font-medium
+                      transition-colors
+                      ${
+                        isActive(item.href)
+                          ? "bg-blue-50 text-blue-800"
+                          : "text-slate-700 hover:bg-slate-50"
+                      }`}
+                  >
+                    <Icon size={19} />
                     {item.label}
-                  </div>
-                  <ul className="ml-8 mt-2 space-y-2">
-                    {item.dropdown.map((dropdownItem) => {
-                      const DropdownIcon = dropdownItem.icon;
-                      return (
-                        <li key={dropdownItem.href}>
-                          <a
-                            href={dropdownItem.href}
-                            className="flex items-center gap-3 p-2 rounded-lg hover:bg-[#0EA5E9] transition-colors duration-200 text-sm"
-                            onClick={toggleMenu}
-                          >
-                            <DropdownIcon size={16} />
-                            {dropdownItem.label}
-                          </a>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                  </Link>
                 </li>
               );
-            }
+            })}
 
-            return (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="flex items-center gap-3 p-3 rounded-lg hover:bg-[#0EA5E9] transition-colors duration-200 text-base"
-                  onClick={toggleMenu}
-                >
-                  <Icon size={18} />
-                  {item.label}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+          </ul>
 
-      {/* Reduced spacer to match smaller navbar height */}
-      <div className="h-14 md:h-14"></div>
+        </div>
+
+        {/* Mobile Footer */}
+        <div className="absolute bottom-0 left-0 right-0
+          p-6 border-t border-slate-100">
+
+          <p className="text-xs text-slate-400 text-center">
+            © {new Date().getFullYear()} Lasata Department Store
+          </p>
+
+          <p className="text-xs text-blue-700 text-center mt-1">
+            Quality • Convenience • Satisfaction
+          </p>
+
+        </div>
+
+      </aside>
+
+      {/* NAVBAR SPACING */}
+      <div className="h-[76px]" />
     </>
   );
 }
