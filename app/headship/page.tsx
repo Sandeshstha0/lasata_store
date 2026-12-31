@@ -290,7 +290,7 @@ export default function LeadershipPage() {
                 className="bg-white rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden border border-gray-200 group hover:transform hover:-translate-y-2"
               >
                 {/* Member Image */}
-                <div className="relative h-64 bg-gradient-to-br from-blue-100 to-yellow-100">
+                <div className="relative h-80  bg-gradient-to-br from-blue-100 to-yellow-100">
                   <img
                     src={member.image}
                     alt={member.name}
